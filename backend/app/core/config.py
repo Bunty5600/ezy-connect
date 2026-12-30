@@ -1,26 +1,30 @@
-from functools import lru_cache
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "ezy-connect API"
-    environment: str = "development"
-    database_url: str = "postgresql+psycopg://localhost:5432/ezy_connect"
-    redis_url: str = "redis://localhost:6379/0"
-    qdrant_url: str = "http://localhost:6333"
-    ollama_base_url: str = "http://localhost:11434"
 
+    # Application settings
+    APP_NAME: str = "ezy-connect"
+    APP_VERSION: str = "1.0.0"
+    DEBUG: bool = True
+
+    # API settings
+    API_V1_PREFIX: str = "/api/v1"
+
+    # Database settings
+    DATABASE_URL: str
+
+    # Security settings
+    SECRET_KEY: str
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+
+    # Environment configuration
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
-        extra="ignore",
+        extra="ignore"
     )
 
 
-@lru_cache
-def get_settings() -> Settings:
-    return Settings()
-
-
-settings = get_settings()
+settings = Settings()
