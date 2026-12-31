@@ -11,7 +11,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base
 class Workspace(Base):
-    __tablename__ = "workspace"
+    __tablename__ = "workspaces"
 
     id: Mapped[uuid.UUID]=mapped_column(
             Uuid(as_uuid=True),
@@ -46,6 +46,11 @@ class Workspace(Base):
     owner = relationship("User", back_populates="owned_workspaces")
     members = relationship(
     "WorkspaceMember",
+    back_populates="workspace",
+    cascade="all, delete-orphan",
+)
+    projects = relationship(
+    "Project",
     back_populates="workspace",
     cascade="all, delete-orphan",
 )
