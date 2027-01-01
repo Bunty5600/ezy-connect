@@ -69,6 +69,10 @@ class Project(Base):
     back_populates="project",
     cascade="all, delete-orphan",
 )
+    discussions = relationship(
+    "Discussion",
+    back_populates="project",
+)
    
     def __repr__(self):
         return f"<Project(id={self.id},name={self.name}>)"

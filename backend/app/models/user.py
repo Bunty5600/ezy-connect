@@ -74,3 +74,7 @@ assigned_tasks = relationship(
     foreign_keys="Task.assigned_to",
     back_populates="assignee",
 )
+created_discussions = relationship(
+    "Discussion",
+    back_populates="creator",
+)

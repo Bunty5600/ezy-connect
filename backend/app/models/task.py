@@ -96,5 +96,18 @@ class Task(Base):
         back_populates="assigned_tasks",
 
     )
+    dependencies = relationship(
+    "TaskDependency",
+    foreign_keys="TaskDependency.task_id",
+    back_populates="task",
+    cascade="all, delete-orphan",
+)
+
+    dependents = relationship(
+    "TaskDependency",
+    foreign_keys="TaskDependency.depends_on_task_id",
+    back_populates="depends_on",
+    cascade="all, delete-orphan",
+)
     def __repr__(self):
         return f"<Task(id={self.id},title={self.title})>"
