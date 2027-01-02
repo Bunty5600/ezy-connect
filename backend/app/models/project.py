@@ -24,7 +24,7 @@ class Project(Base):
     )
     workspace_id:Mapped[uuid.UUID]=mapped_column(
         Uuid(as_uuid=True),
-        ForeignKey("workspace.id", ondelete="CASCADE"),
+        ForeignKey("workspaces.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
@@ -71,6 +71,10 @@ class Project(Base):
 )
     discussions = relationship(
     "Discussion",
+    back_populates="project",
+)
+    decisions = relationship(
+    "Decision",
     back_populates="project",
 )
    

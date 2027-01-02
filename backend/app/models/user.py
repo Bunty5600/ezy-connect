@@ -29,7 +29,7 @@ class User(Base):
         nullable=True,
     )
     hashed_password: Mapped[str]=mapped_column(
-        Boolean,
+        String(255),
         default=True,
         server_default=text("true"),
         nullable=False,
@@ -54,27 +54,63 @@ class User(Base):
     def __repr__(self):
 
         return f"<User(id={self.id}, email={self.email})>"
+ 
+    # Workspace relationships
     owned_workspaces = relationship(
-    "Workspace",
-    back_populates="owner",
-)
-    members = relationship(
-    "WorkspaceMember",
-    back_populates="workspace",
-    cascade="all, delete-orphan",
-)
-    created_tasks = relationship(
-    "Task",
-    foreign_keys="Task.created_by",
-    back_populates="creator",
-)
+        "Workspace",
+        back_populates="owner",
+    )
 
-assigned_tasks = relationship(
-    "Task",
-    foreign_keys="Task.assigned_to",
-    back_populates="assignee",
-)
-created_discussions = relationship(
-    "Discussion",
-    back_populates="creator",
-)
+    memberships = relationship(
+        "WorkspaceMember",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
+
+    # Task relationships
+    created_tasks = relationship(
+        "Task",
+        foreign_keys="Task.created_by",
+        back_populates="creator",
+    )
+
+    assigned_tasks = relationship(
+        "Task",
+        foreign_keys="Task.assigned_to",
+        back_populates="assignee",
+    )
+
+    # Discussion relationships
+    created_discussions = relationship(
+        "Discussion",
+        back_populates="creator",
+    )
+
+    sent_discussion_messages = relationship(
+        "DiscussionMessage",
+        back_populates="sender",
+    )
+
+    # Decision relationships
+    created_decisions = relationship(
+        "Decision",
+        back_populates="creator",
+    )
+
+    # Agent relationships
+    triggered_agent_runs = relationship(
+        "AgentRun",
+        back_populates="user",
+    )
+
+    # Knowledge relationships
+    uploaded_documents = relationship(
+        "KnowledgeDocument",
+        back_populates="uploader",
+    )
+
+    # Audit relationships
+    audit_logs = relationship(
+        "AuditLog",
+        back_populates="user",
+    )

@@ -26,12 +26,11 @@ class Workspace(Base):
         Text,
         nullable=True,
     )
-    owner_id:Mapped[uuid.UUID]=mapped_column(
-        Uuid(as_uuid=True),
-        ForeignKey("user.id",ondelete="RESTRICT"),
-        nullable=False,
-        index=True,
-    )
+    owner_id: Mapped[uuid.UUID] = mapped_column(
+    Uuid(as_uuid=True),
+    ForeignKey("users.id", ondelete="RESTRICT"),
+    nullable=False,
+)
     created_at: Mapped[datetime]=mapped_column(
             DateTime(timezone=True),
             server_default=func.now(),
@@ -58,6 +57,25 @@ class Workspace(Base):
     "Discussion",
     back_populates="workspace",
     cascade="all, delete-orphan",
+)
+    decisions = relationship(
+    "Decision",
+    back_populates="workspace",
+    cascade="all, delete-orphan",
+)
+    agents = relationship(
+    "Agent",
+    back_populates="workspace",
+    cascade="all, delete-orphan",
+)
+    knowledge_documents = relationship(
+    "KnowledgeDocument",
+    back_populates="workspace",
+    cascade="all, delete-orphan",
+)
+    audit_logs = relationship(
+    "AuditLog",
+    back_populates="workspace",
 )
 
     def __repr__(self):

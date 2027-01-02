@@ -38,7 +38,7 @@ class Task(Base):
     )
     assigned_to:Mapped[uuid.UUID]=mapped_column(
         Uuid(as_uuid=True),
-        ForeignKey("user.id",ondelete="SET NULL"),
+        ForeignKey("users.id",ondelete="SET NULL"),
         nullable=True,
         index=True,
     )
